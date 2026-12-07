@@ -32,3 +32,12 @@ def record(name: str, seed: int, metrics: dict[str,float], directory: str="exper
     path=Path(directory); path.mkdir(parents=True,exist_ok=True)
     with (path/"runs.jsonl").open("a",encoding="utf-8") as f: f.write(json.dumps(asdict(item))+"\n")
     return item
+
+
+def read_experiments(directory: str="experiments") -> list[dict]:
+    path=Path(directory)/"runs.jsonl"
+    if not path.exists(): return []
+    results=[]
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip(): results.append(json.loads(line))
+    return list(reversed(results))

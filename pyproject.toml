@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantforge-ai"
-version = "0.2.0"
+version = "0.3.0"
 description = "Research-first quantitative finance and market simulation framework"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "QUANTFORGE AI contributors" }]
-dependencies = ["fastapi==0.165.2", "uvicorn[standard]==0.55.0"]
+dependencies = ["fastapi==0.165.2", "uvicorn[standard]==0.55.0", "google-auth[requests]>=2.30", "itsdangerous>=2.2", "python-dotenv>=1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0"]

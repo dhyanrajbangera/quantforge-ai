@@ -7,6 +7,9 @@ services:
       - "8000:8000"
     environment:
       PYTHONUNBUFFERED: "1"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      SESSION_SECRET: "${SESSION_SECRET:?Set SESSION_SECRET in the root .env file}"
+      COOKIE_HTTPS_ONLY: "false"
   dashboard:
     image: node:20-alpine
     working_dir: /app
@@ -17,5 +20,6 @@ services:
       - "5173:5173"
     environment:
       VITE_API_PROXY: "http://api:8000"
+      VITE_GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
     depends_on:
       - api

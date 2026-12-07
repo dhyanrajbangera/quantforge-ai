@@ -1,7 +1,9 @@
 """End-to-end deterministic research utilities tests."""
 import unittest
+import importlib.util
 from quantforge.ai.feature_engineering import features, next_return_labels
 from quantforge.ai.model_training import chronological_split
+from quantforge.ai.model_training import compare_baselines
 from quantforge.ai.regime_classification import classify_regimes
 from quantforge.backtesting.backtest_engine import run_backtest
 from quantforge.backtesting.walk_forward import walk_forward
@@ -51,3 +53,12 @@ class ResearchTests(unittest.TestCase):
         self.assertFalse(risk.validate_target("X",2,{}, {"X":10})[0])
         volatile=RiskManager(RiskLimits(max_annualized_volatility=.01))
         self.assertFalse(volatile.validate_returns([-.1,.1,-.1,.1])[0])
+
+    def test_chronological_model_comparison_reports_real_test_scores(self):
+        if importlib.util.find_spec("sklearn") is None:
+            self.skipTest("install quantforge-ai[ml] to run model training")
+        result=compare_baselines(synthetic_bars(count=120),seed=7)
+        self.assertEqual(len(result["models"]),2)
+        self.assertGreater(result["test_rows"],0)
+        self.assertEqual(result["test_start"]>result["train_end"],True)
+        self.assertTrue(all(0<=model["metrics"]["accuracy"]<=1 for model in result["models"]))

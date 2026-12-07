@@ -1,6 +1,7 @@
 # Installation and running
 
-Requirements: Python 3.11+, Node.js 20+ and npm. Numerical and ML extras are optional.
+Requirements: Python 3.11+, Node.js 20+ and npm. The default Python install includes FastAPI and
+Google ID-token verification. Install the optional `ml` extra to enable tree model comparisons.
 
 ## Backend
 
@@ -23,5 +24,6 @@ npm run dev
 
 Visit `http://127.0.0.1:5173`. Vite proxies `/api` to the local backend.
 
-For model training, install `python -m pip install -e ".[ml]"`. For NumPy/Pandas based analysis,
-install `python -m pip install -e ".[data]"`.
+For AI model comparisons and the optional PyTorch MLP builder, install
+`python -m pip install -e ".[ml]"`. The API reports a clear setup message if the models are not
+installed.

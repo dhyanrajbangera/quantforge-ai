@@ -37,8 +37,22 @@ and methodology documentation. See [Architecture](docs/ARCHITECTURE.md) and the 
 
 The included dataset is seeded synthetic data. The dashboard reports that source explicitly and
 does not present fabricated live prices. Model training is an optional experiment utility and does
-not establish reliable future price prediction. The PyTorch MLP is an optional model building block,
-not a pre-trained or validated forecasting system.
+not establish reliable future price prediction. The dashboard also accepts a local OHLCV CSV for
+model comparison or strategy replay; uploaded rows are validated and used only for that run.
+
+## Try the interactive website
+
+Run the API and dashboard as shown below, then open `http://127.0.0.1:5173`.
+Configure Google sign-in first using [docs/LOGIN.md](docs/LOGIN.md); the entry screen and login screen
+are separate, and research endpoints require a verified session.
+
+- **Depth of market:** submit market/limit orders and watch fills and resting depth change in the
+  in-memory exchange.
+- **AI Research Lab:** choose seeded data or upload an OHLCV CSV; train Random Forest and boosted
+  tree classifiers on earlier rows, compare the later holdout against a train-only baseline, and
+  save the experiment to the local run ledger.
+- **Backtester:** choose strategy, starting cash, and dataset; inspect next-bar fills, fees, equity,
+  and drawdown.
 
 ## Installation
 

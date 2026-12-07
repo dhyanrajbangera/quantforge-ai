@@ -8,6 +8,8 @@ venv/
 .coverage
 htmlcov/
 .env
+.env.*
+!.env.example
 *.log
 datasets/*
 !datasets/.gitkeep
@@ -16,3 +18,4 @@ dist/
 build/
 .vite/
 *.tsbuildinfo
+experiments/
