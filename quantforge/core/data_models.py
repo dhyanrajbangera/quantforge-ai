@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
+from math import isfinite
 
 
 def _check_timestamp(value: datetime) -> None:
@@ -13,7 +14,8 @@ def _check_timestamp(value: datetime) -> None:
 
 
 def _positive(name: str, value: float, *, allow_zero: bool = False) -> None:
-    if value < 0 if allow_zero else value <= 0:
+    invalid = not isfinite(value) or (value < 0 if allow_zero else value <= 0)
+    if invalid:
         qualifier = "non-negative" if allow_zero else "positive"
         raise ValueError(f"{name} must be {qualifier}")
 
@@ -100,6 +102,8 @@ class Order:
         _check_timestamp(self.timestamp)
         if not self.order_id.strip() or not self.symbol.strip():
             raise ValueError("order_id and symbol cannot be empty")
+        if not isinstance(self.side, Side):
+            raise ValueError("side must be a Side value")
         _positive("quantity", self.quantity)
         if self.limit_price is not None:
             _positive("limit_price", self.limit_price)

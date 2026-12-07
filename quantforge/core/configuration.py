@@ -1,6 +1,7 @@
 """Validated configuration for a reproducible, simulation-only engine."""
 
 from dataclasses import dataclass
+from math import isfinite
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +15,7 @@ class EngineConfig:
     max_events: int = 100_000
 
     def __post_init__(self) -> None:
-        if self.starting_cash <= 0:
+        if not isfinite(self.starting_cash) or self.starting_cash <= 0:
             raise ValueError("starting_cash must be positive")
         if not self.base_currency.strip():
             raise ValueError("base_currency cannot be empty")

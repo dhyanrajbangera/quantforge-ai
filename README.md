@@ -27,30 +27,18 @@ flowchart LR
   API --> UI[Dashboard]
 ```
 
-### Milestones
+## Current implementation
 
-1. **Foundation and data models (current):** immutable OHLCV bars, ticks, quotes, orders, validated
-   configuration, event bus, and bounded FIFO engine.
-2. Market data loading, synthetic stream generation, events, and price-time order book.
-3. Quantitative indicators, return statistics, volatility, covariance, and risk metrics.
-4. Strategy protocol and independently testable example strategies.
-5. Simulated fills, costs, portfolio accounting, and chronological backtesting.
-6. Independent exposure, position, volatility, and drawdown risk controls.
-7. Leakage-aware AI research and time-ordered evaluation.
-8. FastAPI research endpoints.
-9. React, TypeScript, Tailwind, and Plotly research dashboard.
-10. Integration, reproducibility, documentation, and measured optimization.
+The initial research framework is implemented across the planned milestones: market data loading
+and simulation; indicators and risk statistics; strategy plugins; execution and chronological
+backtesting; risk gates; leakage-aware ML utilities; FastAPI endpoints; a React/TypeScript dashboard;
+and methodology documentation. See [Architecture](docs/ARCHITECTURE.md) and the detailed guides in
+[`docs/`](docs/).
 
-Each milestone should be reviewed and committed before moving on. Benchmark claims require
-reproducible measurements. Historical data introduces survivorship and quality concerns that must
-be documented by each adapter and evaluation.
-
-## Phase 1 status
-
-Implemented in this repository: `Tick`, `Bar`, `Quote`, `Order`, and `MarketEvent` models with
-timezone and value validation; research/paper configuration; deterministic event dispatch; and a
-bounded FIFO event engine. The code uses only the Python standard library at runtime. Numerical,
-ML, API, and frontend dependencies are deferred to their relevant phases.
+The included dataset is seeded synthetic data. The dashboard reports that source explicitly and
+does not present fabricated live prices. Model training is an optional experiment utility and does
+not establish reliable future price prediction. The PyTorch MLP is an optional model building block,
+not a pre-trained or validated forecasting system.
 
 ## Installation
 
@@ -59,7 +47,11 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -e ".[dev]"
+uvicorn quantforge.api.main:app --reload
 ```
+
+In another terminal: `cd frontend; npm install; npm run dev`. See
+[Installation](docs/INSTALLATION.md) for PowerShell, Docker, and optional ML/data dependencies.
 
 ## Quick start
 
@@ -75,5 +67,6 @@ engine.run()
 
 ## Development
 
-Run `python -m pytest`. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
-Additional design documents will be added alongside implementation of each phase.
+Run `python -m pytest`. API route details are at [docs/API.md](docs/API.md); backtest and risk
+assumptions are described in their methodology guides. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[CHANGELOG.md](CHANGELOG.md).
