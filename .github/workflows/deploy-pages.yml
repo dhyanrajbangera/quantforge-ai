@@ -29,6 +29,11 @@ jobs:
       - name: Install dashboard dependencies
         run: npm install --include=optional
         working-directory: frontend
+      - name: Ensure the Linux Rollup binary is installed
+        run: |
+          ROLLUP_VERSION="$(node -p "require('rollup/package.json').version")"
+          npm install --no-save --no-package-lock --include=optional "@rollup/rollup-linux-x64-gnu@${ROLLUP_VERSION}"
+        working-directory: frontend
       - name: Build public browser demo
         run: npm run build
         working-directory: frontend
